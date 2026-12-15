@@ -26,11 +26,12 @@ function setup() {
   const be = sh('Be', ['Mã bé', 'Tên', 'Lớp', 'PIN']);
   be.getRange('D:D').setNumberFormat('@'); // giữ PIN dạng chữ, không mất số 0 ở đầu
   if (be.getLastRow() < 2) {
-    be.getRange(2, 1, 4, 4).setValues([
+    be.getRange(2, 1, 5, 4).setValues([
       ['bao', 'Bao', 1, '1111'],
       ['anh', 'Ánh', 1, '2222'],
       ['bee', 'Bee', 4, '3333'],
       ['mi', 'Mì', 4, '4444'],
+      ['tom', 'Tôm', 1, '5555'],
     ]);
   }
   sh('TienDo', ['Mã bé', 'Dữ liệu', 'Cập nhật']);

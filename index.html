@@ -601,7 +601,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbx4KkDVjPy32MNk1bOuhtHl
 <script>
 {
 const API=API_URL.trim();
-const KIDS=[{id:'bao',name:'Bao',g:1,ava:'🐯',col:'#ffe1c7'},{id:'anh',name:'Ánh',g:1,ava:'🐰',col:'#ffd9e8'},{id:'bee',name:'Bee',g:4,ava:'🐝',col:'#fff0b3'},{id:'mi',name:'Mì',g:4,ava:'🐼',col:'#dbe4ff'}];
+const KIDS=[{id:'bao',name:'Bao',g:1,ava:'🐯',col:'#ffe1c7'},{id:'anh',name:'Ánh',g:1,ava:'🐰',col:'#ffd9e8'},{id:'bee',name:'Bee',g:4,ava:'🐝',col:'#fff0b3'},{id:'mi',name:'Mì',g:4,ava:'🐼',col:'#dbe4ff'},{id:'tom',name:'Tôm',g:1,ava:'🦐',col:'#ffd6cc',lbl:'5 tuổi · học bài lớp 1'}];
 const KEY='hocvui_v1';
 let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
@@ -610,7 +610,7 @@ const api=async(q,body)=>{const r=await fetch(API+(q?'?'+new URLSearchParams(q):
 const merge=(L,R)=>{for(const k in R||{}){const a=L[k]||{best:0,stars:0},b=R[k]||{};L[k]={best:Math.max(a.best||0,b.best||0),stars:Math.max(a.stars||0,b.stars||0)}}};
 const netTxt=()=>net==='ok'?' · ☁ đã lưu':net==='off'?'':net==='err'?' · chưa lưu lên mạng':' · đang lưu…';
 function push(id,log){if(!API||!PIN[id])return;net='busy';upd();api(null,{a:'save',kid:id,pin:PIN[id],data:P(id),log}).then(r=>{if(r.ok){merge(P(id),r.data);save();net='ok'}else net='err'}).catch(()=>net='err').finally(upd)}
-const upd=()=>{const k=kid();who.hidden=!k;if(k)who.textContent=k.ava+' '+k.name+' · lớp '+k.g+' · ★ '+starsOf(k.id)+netTxt()};
+const upd=()=>{const k=kid();who.hidden=!k;if(k)who.textContent=k.ava+' '+k.name+' · '+(k.lbl?'5 tuổi':'lớp '+k.g)+' · ★ '+starsOf(k.id)+netTxt()};
 const P=k=>store[k]||(store[k]={});
 const app=document.getElementById('app'),ttl=document.getElementById('ttl'),who=document.getElementById('who'),backBtn=document.getElementById('backBtn'),sndBtn=document.getElementById('sndBtn');
 let S={kid:null,sub:null,topic:null,qs:[],i:0,score:0,wrong:[],back:null,label:''};
@@ -630,7 +630,7 @@ function head(title,back){ttl.innerHTML=title;backBtn.hidden=!back;S.back=back;u
 backBtn.onclick=()=>{try{speechSynthesis.cancel()}catch(e){}S.back&&S.back()};
 
 function home(){if(S.kid)delete PIN[S.kid];S.kid=null;head('Nhà mình học vui<small>Ôn thi học kì 1 · bộ sách Kết nối tri thức với cuộc sống</small>');
- app.innerHTML=`<p class="lead">Hôm nay bạn nào học bài nào?</p><div class="kids">${KIDS.map(k=>`<button class="kid" data-k="${k.id}"><span class="ava" style="background:${k.col}">${k.ava}</span><b>${k.name}</b><span>Lớp ${k.g}</span><span class="stars" data-st="${k.id}">★ ${starsOf(k.id)} sao</span></button>`).join('')}</div>
+ app.innerHTML=`<p class="lead">Hôm nay bạn nào học bài nào?</p><div class="kids">${KIDS.map(k=>`<button class="kid" data-k="${k.id}"><span class="ava" style="background:${k.col}">${k.ava}</span><b>${k.name}</b><span>${k.lbl||'Lớp '+k.g}</span><span class="stars" data-st="${k.id}">★ ${starsOf(k.id)} sao</span></button>`).join('')}</div>
  <p class="note">Mỗi lần luyện là một bộ câu hỏi mới. Bài Toán có câu được tạo ngẫu nhiên nên làm lại bao nhiêu lần cũng không trùng. ${API?'Kết quả được lưu chung: bé vào bằng máy nào cũng thấy sao và điểm cũ của mình.':'Sao được lưu trên máy này.'}</p>`;
  app.querySelectorAll('.kid').forEach(b=>b.onclick=()=>pinPad(KIDS.find(k=>k.id===b.dataset.k)));
  if(API)api({a:'sum'}).then(r=>{if(!r.ok)return;for(const k of KIDS){const e=app.querySelector(`[data-st="${k.id}"]`);if(e)e.textContent='★ '+Math.max(starsOf(k.id),r.sum[k.id]||0)+' sao'}}).catch(()=>{})}
